@@ -140,3 +140,28 @@ body{overflow-x:hidden}
 .links::-webkit-scrollbar{display:none}html{scroll-padding-top:120px}
 header .lg1{font-size:1.75rem;gap:12px}header .lg1 svg{width:42px;height:42px}
 .links a{font-size:1.05rem;font-weight:600}
+
+@media (max-width:768px){
+  /* header */
+  nav{height:auto;flex-wrap:wrap;padding:8px 0;row-gap:8px}
+  header .lg1{font-size:1.3rem;gap:8px}
+  header .lg1 svg{width:32px;height:32px}
+  .r{flex-wrap:wrap;gap:6px;justify-content:flex-end}
+  .r .btn{padding:7px 12px;font-size:.8rem}
+  .r select{width:auto;max-width:110px;padding:7px 8px;font-size:.8rem}
+  .links{justify-content:flex-start;gap:18px;padding:8px 16px}
+  .links a{font-size:.9rem}
+
+  /* hero */
+  .hero{padding:36px 0 40px}
+  .hero .wrap>*{min-width:0}
+  .hero h1{font-size:2rem}
+  .cta .btn{flex:1 1 100%;text-align:center}
+  .hbg{display:none}
+  .f1{right:8px}.f2{left:8px}.f3{right:12px}
+
+  /* stats */
+  .stats,.four{grid-template-columns:1fr 1fr;gap:12px}
+  .stats .kpi{padding:16px}
+  .stats .kpi b{font-size:1.7rem}
+}
