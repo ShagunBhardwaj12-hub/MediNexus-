@@ -141,281 +141,82 @@ body{overflow-x:hidden}
 header .lg1{font-size:1.75rem;gap:12px}header .lg1 svg{width:42px;height:42px}
 .links a{font-size:1.05rem;font-weight:600}
 
+/* ===== MEDINEXUS MOBILE FIX (final) ===== */
+:root{padding-top:0;padding-bottom:0}
+html{width:100%;overflow-x:hidden;touch-action:pan-y pinch-zoom;-webkit-text-size-adjust:100%}
+body{width:100%;max-width:100%;overflow-x:clip;touch-action:pan-y pinch-zoom}
+img,svg,canvas,video{max-width:100%}
+section,footer,.hero,.mq,main{overflow-x:clip}
+
+/* Splash: bilkul center */
+#splash{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;display:flex;
+    flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+#splash>*{
+    max-width:100%
+}
+#splash svg{
+    width:92px;
+    height:92px;
+    margin:0 auto 16px
+}
+#splash h1{
+    font-size:clamp(2rem,9vw,3rem);letter-spacing:-1px
+}
+#splash .bar{width:min(220px,60vw)}
+
 @media (max-width:768px){
+  .wrap{padding:0 14px}
+
   /* header */
-  nav{height:auto;flex-wrap:wrap;padding:8px 0;row-gap:8px}
+  header nav{height:auto;flex-wrap:wrap;padding:8px 0;row-gap:8px}
   header .lg1{font-size:1.3rem;gap:8px}
-  header .lg1 svg{width:32px;height:32px}
-  .r{flex-wrap:wrap;gap:6px;justify-content:flex-end}
-  .r .btn{padding:7px 12px;font-size:.8rem}
-  .r select{width:auto;max-width:110px;padding:7px 8px;font-size:.8rem}
-  .links{justify-content:flex-start;gap:18px;padding:8px 16px}
+  header .lg1 svg{width:30px;height:30px}
+  .r{width:100%;flex-wrap:wrap;gap:6px}
+  .r select{flex:1 1 110px;width:auto;margin:0;padding:8px;font-size:.82rem}
+  .r .btn{flex:1 1 auto;text-align:center;padding:8px 10px;font-size:.8rem}
+  .r .ic{flex:0 0 38px}
+  .links{width:100%;justify-content:flex-start;gap:18px;padding:8px 14px;overflow-x:auto}
   .links a{font-size:.9rem}
 
   /* hero */
-  .hero{padding:36px 0 40px}
+  .hero{padding:32px 0 36px;text-align:center}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
   .hero .wrap>*{min-width:0}
-  .hero h1{font-size:2rem}
+  .hero h1{font-size:clamp(1.9rem,8.5vw,2.5rem);overflow-wrap:anywhere}
+  .hero p{margin-left:auto;margin-right:auto}
+  .cta{justify-content:center}
   .cta .btn{flex:1 1 100%;text-align:center}
+  .qk{justify-content:center}
   .hbg{display:none}
-  .f1{right:8px}.f2{left:8px}.f3{right:12px}
+  .fl{font-size:.7rem;padding:5px 10px}
+  .f1{top:-12px;right:8px}.f2{left:8px;bottom:-12px}.f3{right:8px;bottom:-12px}
 
-  /* stats */
-  .stats,.four{grid-template-columns:1fr 1fr;gap:12px}
-  .stats .kpi{padding:16px}
-  .stats .kpi b{font-size:1.7rem}
-}
+  /* sections */
+  section{padding:40px 0}
+  .stats,.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .stats{margin-top:28px}
+  .stats .kpi{padding:14px}
+  .stats .kpi b{font-size:1.6rem}
+  .grid,.two,.three,.steps,.g5,footer .cols{grid-template-columns:minmax(0,1fr)}
+  .card,.kpi,.rad{min-width:0}
+  .card{padding:18px}
+  .flow{flex-direction:column}
+  .tw{max-width:100%;-webkit-overflow-scrolling:touch}
 
+  /* andar ka dashboard: full screen */
+  #app.on{display:block}
+  aside{position:sticky;top:0;z-index:40;height:auto;display:flex;flex-direction:row;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:none}
+  aside::-webkit-scrollbar{display:none}
+  aside h4{display:none}
+  aside a{flex:0 0 auto;white-space:nowrap;padding:8px 12px;font-size:.85rem}
+  main{padding:14px 12px 96px}
+  .top h2{font-size:1.25rem}
+  .addf,.pf{grid-template-columns:minmax(0,1fr)}
+  .pf .w2,.pf .w4{grid-column:auto}
 
-/* =====================================
-   MEDINEXUS MOBILE RESPONSIVE FIX
-   ===================================== */
-
-/* Correct viewport and full-width layout */
-:root {
-  padding-top: 0;
-  padding-bottom: 0;
-}
-
-html, body {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  overflow-x: hidden;
-}
-
-body {
-  -webkit-text-size-adjust: 100%;
-}
-
-#app,
-#app.on,
-header,
-main,
-section,
-footer,
-.hero,
-.wrap {
-  min-width: 0;
-  max-width: 100%;
-}
-
-img, svg, canvas, video {
-  max-width: 100%;
-}
-
-/* Better mobile splash screen */
-#splash {
-  width: 100%;
-  min-height: 100dvh;
-  padding: 24px 18px;
-  padding-top: calc(24px + env(safe-area-inset-top));
-  padding-bottom: calc(24px + env(safe-area-inset-bottom));
-}
-
-#splash h1 {
-  font-size: clamp(2.1rem, 9vw, 3.4rem);
-  letter-spacing: -1.5px;
-  line-height: 1.12;
-}
-
-#splash svg {
-  width: min(110px, 28vw);
-  height: auto;
-}
-
-#splash .bar {
-  width: min(230px, 65vw);
-}
-
-/* Tablet and mobile */
-@media (max-width: 768px) {
-  .wrap {
-    width: 100%;
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-
-  header {
-    width: 100%;
-  }
-
-  nav {
-    width: 100%;
-    padding-left: 14px;
-    padding-right: 14px;
-  }
-
-  header .lg1 {
-    font-size: 1.2rem;
-  }
-
-  .links {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
-    justify-content: flex-start;
-    padding-left: 14px;
-    padding-right: 14px;
-    scrollbar-width: none;
-  }
-
-  .hero {
-    width: 100%;
-    padding: 34px 0;
-  }
-
-  .hero .wrap {
-    width: 100%;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-
-  .hero h1 {
-    font-size: clamp(1.9rem, 8vw, 2.5rem);
-    overflow-wrap: anywhere;
-  }
-
-  main {
-    width: 100%;
-    max-width: 100%;
-    padding: 16px 12px;
-    overflow-x: hidden;
-  }
-
-  #app.on {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    width: 100%;
-  }
-
-  aside {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    position: relative;
-    top: auto;
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    white-space: nowrap;
-  }
-
-  aside a {
-    flex-shrink: 0;
-  }
-
-  .stats,
-  .four {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .two,
-  .three {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .card,
-  .kpi,
-  .rad {
-    min-width: 0;
-    padding: 16px;
-  }
-
-  .tw {
-    max-width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .addf,
-  .pf {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  footer .cols {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  #chat {
-    width: calc(100vw - 20px);
-    max-width: 420px;
-    right: 10px;
-  }
-}
-
-/* Small phones */
-@media (max-width: 480px) {
-  .wrap {
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-
-  nav {
-    gap: 6px;
-  }
-
-  header .lg1 {
-    font-size: 1.05rem;
-  }
-
-  header .lg1 svg {
-    width: 28px;
-    height: 28px;
-  }
-
-  .r {
-    gap: 5px;
-  }
-
-  .r .btn {
-    padding: 7px 9px;
-    font-size: .74rem;
-  }
-
-  .hero h1 {
-    font-size: 1.9rem;
-  }
-
-  .stats .kpi {
-    padding: 12px;
-  }
-
-  .stats .kpi b {
-    font-size: 1.45rem;
-  }
-
-  .top {
-    align-items: flex-start;
-  }
-
-  .top h2 {
-    font-size: 1.2rem;
-  }
-
-  .steps,
-  .g5 {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .addf,
-  .pf {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .pf .w2,
-  .pf .w4 {
-    grid-column: auto;
-  }
-
-  #fab {
-    width: 54px;
-    height: 54px;
-    right: 12px;
-    bottom: calc(12px + env(safe-area-inset-bottom));
-  }
+  /* chat */
+  #chat{left:10px;right:10px;width:auto;height:min(70vh,560px);bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  #fab{width:54px;height:54px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  #top{left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .box{padding:20px}
 }
