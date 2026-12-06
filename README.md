@@ -2,7 +2,6 @@
 
 LIVE WEBSITE:- 
 Available at your primary URL    https://medinexus-v8qz.onrender.com
-
 ### AI-Powered Medicine Supply Chain Intelligence Platform
 
 <p align="center">
