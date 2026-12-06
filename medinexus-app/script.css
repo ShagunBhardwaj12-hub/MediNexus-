@@ -220,3 +220,36 @@ section,footer,.hero,.mq,main{overflow-x:clip}
   #top{left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   .box{padding:20px}
 }
+
+@media (max-width:768px){
+  #app.on{display:block}
+
+  aside{
+    display:block;
+    position:sticky;top:0;z-index:40;
+    height:auto;max-height:none;
+    padding:8px 10px;
+    overflow-x:auto;overflow-y:hidden;
+    white-space:nowrap;
+    border-right:0;border-bottom:1px solid var(--line);
+    scrollbar-width:none;
+  }
+  aside::-webkit-scrollbar{display:none}
+
+  aside .lg1{display:flex;font-size:1.1rem;margin:0 0 6px;gap:8px}
+  aside .lg1 svg{width:26px;height:26px}
+  aside h4{display:none}
+
+  aside a{
+    display:inline-flex;
+    padding:7px 12px;
+    margin-right:4px;
+    font-size:.82rem;
+    white-space:nowrap;
+  }
+
+  main{padding:14px 12px 96px}
+  .top h2{font-size:1.2rem}
+  .kpi b{font-size:1.5rem}
+  .card h3{font-size:1rem}
+}
