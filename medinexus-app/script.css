@@ -165,3 +165,257 @@ header .lg1{font-size:1.75rem;gap:12px}header .lg1 svg{width:42px;height:42px}
   .stats .kpi{padding:16px}
   .stats .kpi b{font-size:1.7rem}
 }
+
+
+/* =====================================
+   MEDINEXUS MOBILE RESPONSIVE FIX
+   ===================================== */
+
+/* Correct viewport and full-width layout */
+:root {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+html, body {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+body {
+  -webkit-text-size-adjust: 100%;
+}
+
+#app,
+#app.on,
+header,
+main,
+section,
+footer,
+.hero,
+.wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+
+img, svg, canvas, video {
+  max-width: 100%;
+}
+
+/* Better mobile splash screen */
+#splash {
+  width: 100%;
+  min-height: 100dvh;
+  padding: 24px 18px;
+  padding-top: calc(24px + env(safe-area-inset-top));
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}
+
+#splash h1 {
+  font-size: clamp(2.1rem, 9vw, 3.4rem);
+  letter-spacing: -1.5px;
+  line-height: 1.12;
+}
+
+#splash svg {
+  width: min(110px, 28vw);
+  height: auto;
+}
+
+#splash .bar {
+  width: min(230px, 65vw);
+}
+
+/* Tablet and mobile */
+@media (max-width: 768px) {
+  .wrap {
+    width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  header {
+    width: 100%;
+  }
+
+  nav {
+    width: 100%;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  header .lg1 {
+    font-size: 1.2rem;
+  }
+
+  .links {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding-left: 14px;
+    padding-right: 14px;
+    scrollbar-width: none;
+  }
+
+  .hero {
+    width: 100%;
+    padding: 34px 0;
+  }
+
+  .hero .wrap {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.9rem, 8vw, 2.5rem);
+    overflow-wrap: anywhere;
+  }
+
+  main {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px 12px;
+    overflow-x: hidden;
+  }
+
+  #app.on {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+
+  aside {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    position: relative;
+    top: auto;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  aside a {
+    flex-shrink: 0;
+  }
+
+  .stats,
+  .four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .two,
+  .three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card,
+  .kpi,
+  .rad {
+    min-width: 0;
+    padding: 16px;
+  }
+
+  .tw {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .addf,
+  .pf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  footer .cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #chat {
+    width: calc(100vw - 20px);
+    max-width: 420px;
+    right: 10px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .wrap {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  nav {
+    gap: 6px;
+  }
+
+  header .lg1 {
+    font-size: 1.05rem;
+  }
+
+  header .lg1 svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .r {
+    gap: 5px;
+  }
+
+  .r .btn {
+    padding: 7px 9px;
+    font-size: .74rem;
+  }
+
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .stats .kpi {
+    padding: 12px;
+  }
+
+  .stats .kpi b {
+    font-size: 1.45rem;
+  }
+
+  .top {
+    align-items: flex-start;
+  }
+
+  .top h2 {
+    font-size: 1.2rem;
+  }
+
+  .steps,
+  .g5 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .addf,
+  .pf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pf .w2,
+  .pf .w4 {
+    grid-column: auto;
+  }
+
+  #fab {
+    width: 54px;
+    height: 54px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+}
