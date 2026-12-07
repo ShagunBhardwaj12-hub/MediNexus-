@@ -42,7 +42,7 @@
 <h2>Preventing Essential Medicine Stockouts Before They Happen</h2>
 <p>MediNexus predicts shortages, identifies surplus stock and intelligently recommends redistribution of medicine across healthcare facilities, with a human approving every action.</p>
 <div class="cta"><button class="btn" onclick="openApp('dash')">Open Command Center</button><button class="btn g" onclick="openApp('sim')">🧪 What-if Simulation</button><button class="btn g" onclick="openChat()">🤖 Ask NexusAI</button></div><div class="qk"><span>Quick jump:</span><a onclick="openApp('dash')">Dashboard</a><a onclick="openApp('alerts')">Alerts</a><a onclick="openApp('inv')">Inventory</a><a onclick="openApp('pred')">Prediction</a><a onclick="openApp('exp')">Expiry</a><a onclick="openApp('redis')">Transfers</a><a onclick="openApp('proc')">Procurement</a><a onclick="openApp('dec')">AI Decisions</a><a onclick="openApp('pat')">Patients</a><a onclick="openApp('ana')">Reports</a></div></div>
-<div class="rad rv"><span class="fl f1">💊 Stock running low</span><span class="fl f2">🔄 Transfer B → A ready</span><span class="fl f3">✅ Wastage ↓ 70%</span><small>LIVE RISK RADAR</small><div id="radar"></div><button class="btn s" onclick="openApp('redis')">See recommended transfers</button></div></div>
+<div class="rad rv"><span class="fl f1">💊 Stock running low</span><span class="fl f2">🔄 Transfer B → A ready</span><span class="fl f3"> ✅ Less expiry wastage </span><small>LIVE RISK RADAR</small><div id="radar"></div><button class="btn s" onclick="openApp('redis')">See recommended transfers</button></div></div>
 <div class="wrap"><div class="stats" id="hs"></div></div></div>
 
 <div class="mq"><div id="mq"></div></div>
@@ -115,7 +115,9 @@ function orders(){return rows().filter(r=>r.need>0&&r.st!='Healthy').map(r=>({r,
 // patients
 const DEP=['General Medicine','Cardiology','Orthopaedics','Paediatrics','Gynaecology','ENT','Emergency'],TESTS=['Blood test','ECG','X-Ray','Ultrasound','Urine test','MRI / CT'],PM=['Cash','UPI','Card','Insurance'];
 let P=JSON.parse(ST.get('mn_pat')||'null')||[{n:'Rohan Mehta',a:42,d:'Cardiology',w:'Chest pain on exertion',i:'History of high blood pressure',t:['ECG','Blood test'],amt:1800,mode:'UPI',paid:1,med:'',q:0,f:0},{n:'Anjali Verma',a:8,d:'Paediatrics',w:'Fever for 3 days',i:'No known allergies',t:['Blood test','Urine test'],amt:900,mode:'Cash',paid:0,med:'',q:0,f:1},{n:'Suresh Kumar',a:61,d:'Orthopaedics',w:'Knee pain after a fall',i:'Diabetic, needs scan',t:['X-Ray','MRI / CT'],amt:4200,mode:'Insurance',paid:0,med:'',q:0,f:0}];
-const sP=()=>{ST.set('mn_pat',JSON.stringify(P));if(ONLINE)post('/api/patients',P,'PUT').catch(()=>{})};
+
+const sP=()=>ST.set('mn_pat',JSON.stringify(P));
+
 const V={
 dash(){const R=rows(),tot=R.reduce((a,r)=>a+r.s,0),risk=R.filter(r=>r.d<=7).length,exr=R.filter(r=>r.ex>0).sort((a,b)=>b.ex*b.c-a.ex*a.c),tr=trans(),or=orders(),crit=R.filter(r=>r.st!='Healthy').sort((a,b)=>a.d-b.d),sh=crit.length,sav=tr.reduce((a,x)=>a+x.q*x.r.c,0);
 const rec=(cls,t,x,b,v)=>`<div class="ai-r" style="border-color:${cls}"><b>${t}</b><span>${x}</span><br><button class="btn s g" onclick="view('${v}')">${b}</button></div>`,c0=crit[0],t0=tr[0],o0=or[0];
@@ -233,10 +235,10 @@ const api=(u,o)=>fetch(u,o).then(r=>{if(!r.ok)throw new Error(r.status);return r
 const post=(u,b,m='POST')=>api(u,{method:m,headers:{'content-type':'application/json'},body:JSON.stringify(b)});
 const qs=()=>'?city='+encodeURIComponent(city),usr=()=>(JSON.parse(ST.get('mn_user')||'null')||{}).name||'pharmacist';
 function badge(){let b=$('#ob');if(!b){b=document.createElement('span');b.id='ob';const r=document.querySelector('.top .r');if(r)r.prepend(b)}b.className='pill '+(ONLINE?'Healthy':'High');b.textContent=ONLINE?'● FastAPI + SQLite connected':'● Offline demo mode'}
-async function sync(){try{const d=await api('/api/inventory'+qs());FC=d.fc;FS=d.fs;const fallback=CITY[city]?.m||[];M=(d.m||[]).map((m,i)=>{const f=fallback.find(x=>x.n===m.n)||fallback[i]||{};return {...m,e:(Array.isArray(m.e)&&m.e.length?m.e:f.e)||FS.map(()=>60)}});ONLINE=true;try{const p=await api('/api/patients');if(p.length)P=p}catch(e){}badge();landing();if($('#app').classList.contains('on'))view(cur)}catch(e){ONLINE=false;badge()}}
+async function sync(){try{const d=await api('/api/inventory'+qs());FC=d.fc;FS=d.fs;const fallback=CITY[city]?.m||[];M=(d.m||[]).map((m,i)=>{const f=fallback.find(x=>x.n===m.n)||fallback[i]||{};return {...m,e:(Array.isArray(m.e)&&m.e.length?m.e:f.e)||FS.map(()=>60)}});ONLINE=true;badge();landing();if($('#app').classList.contains('on'))view(cur)}catch(e){ONLINE=false;badge()}}
 const _sc=setCity;setCity=c=>{_sc(c);sync()};
 const _ed=ed;ed=(i,j,v)=>{_ed(i,j,v);if(ONLINE)post('/api/stock',{city,medicine:M[i].n,facility:FC[j],qty:Math.max(0,+v||0),user:usr()}).then(sync).catch(()=>{})};
-const _rd=resetData;resetData=()=>{ONLINE?post('/api/reset'+qs(),{}).then(sync):_rd()};
+const _rd=resetData;resetData=()=>{ONLINE?post('/api/reset'+qs(),{}).then(sync):_rd()};    
 const _o={pred:V.pred,redis:V.redis,dec:V.dec};
 
 V.pred=async()=>{if(!ONLINE)return _o.pred();const R=await api('/api/forecast'+qs()),k=Math.min(window._m??0,M.length-1),mn=M[k].n,pm=(a,b)=>`${fmt(a)} <small style="color:var(--mut)">±${fmt(b)}</small>`;
@@ -261,10 +263,21 @@ V.sim=()=>`<div class="card"><h3>What-if scenario</h3><div class="pf"><div><labe
 function runSim(){if(!ONLINE){$('#simr').innerHTML='<div class="card" style="margin-top:14px">Start the FastAPI backend to run simulations.</div>';return}
 post('/api/simulate',{city,demand_change:+$('#sd').value||0,supplier_delay:+$('#sl').value||0}).then(r=>{const s=r.summary;$('#simr').innerHTML=`<div class="four" style="margin-top:14px">${[[s.newly_at_risk,'Lines newly at risk'],[fmt(s.units_needed),'Units needed'],[fmt(s.covered_by_transfers),'Covered by transfers'],[fmt(s.gap_to_procure),'Gap to procure']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>`+tbl(['Medicine','Facility','Days left','Risk','Extra units needed'],r.rows.map(x=>`<tr><td>${x.medicine}</td><td>${x.facility}</td><td>${x.days_before} → ${x.days_after}</td><td>${pill(x.risk_before)} → ${pill(x.risk_after)}</td><td>${fmt(x.extra_need)}</td></tr>`).join('')||'<tr><td colspan="5">No change in risk.</td></tr>')}).catch(()=>{$('#simr').innerHTML='<div class="card">Simulation failed.</div>'})}
 V.audit=async()=>{if(!ONLINE)return '<div class="card">Start the FastAPI backend to see the audit log.</div>';const A=await api('/api/audit');return tbl(['Time','User','Action','Detail'],A.map(a=>`<tr><td>${a.ts.replace('T',' ')}</td><td>${a.user}</td><td>${a.action}</td><td>${a.detail}</td></tr>`).join('')||'<tr><td colspan="4">No events yet.</td></tr>')};
-const _ask=ask;ask=async q=>{if(!ONLINE)return _ask(q);add(q,'u');const b=add('Thinking…','b');try{const r=await post('/api/chat',{city,question:q});b.textContent=r.answer+'\n\n['+(r.source=='claude'?'Claude, answering from live inventory data':'rules engine on live data. Set ANTHROPIC_API_KEY on the server to use Claude')+']'}catch(e){b.textContent=local(q)||'Backend error. Please try again.'}msgs.scrollTop=msgs.scrollHeight};
+const _ask=ask;ask=async q=>{if(!ONLINE)return _ask(q);add(q,'u');const b=add('Thinking…','b');try{const r=await post('/api/chat',{city,question:q});b.textContent=r.answer+'\n\n['+(r.source=='claude'?  'Answered by Claude from live inventory data' :'Answered from live inventory data')+']'}catch(e){b.textContent=local(q)||'Backend error. Please try again.'}msgs.scrollTop=msgs.scrollHeight};
 $('#go').addEventListener('click',()=>{const u=JSON.parse(ST.get('mn_user')||'null');if(u&&ONLINE)post('/api/login',u).catch(()=>{})});
+
+/* Keep Dashboard / Alerts / Transfers in sync with the backend engine */
+let FCST=null,PROP=null;
+const _rows=rows;
+rows=function(){const R=_rows();if(!ONLINE||!FCST)return R;R.forEach(r=>{const f=FCST[r.m+'|'+r.fs];if(f){r.d=f.days_left;r.st=f.risk;r.l=f.lead;r.need=f.need;r.ex=f.units_at_risk;r.u=f.daily}});return R};
+const _trans=trans;
+trans=function(){if(!ONLINE||!PROP)return _trans();const R=rows();return PROP.filter(p=>p.status=='Feasible').map(p=>({r:R.find(x=>x.m==p.medicine&&x.fs==p.to_short),d:R.find(x=>x.m==p.medicine&&x.fs==p.from_short),q:p.qty})).filter(x=>x.r&&x.d)};
+const _sy=sync;
+sync=async function(){await _sy();if(!ONLINE){FCST=null;PROP=null;return}try{const [f,p]=await Promise.all([api('/api/forecast'+qs()),api('/api/transfers/proposals'+qs())]);FCST={};f.forEach(x=>FCST[x.medicine+'|'+x.short]=x);PROP=p}catch(e){FCST=null;PROP=null}landing();if($('#app').classList.contains('on'))view(cur)};
+
 badge();
 sync();
+
 
 </script>
 
