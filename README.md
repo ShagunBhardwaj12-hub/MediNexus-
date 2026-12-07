@@ -1,7 +1,7 @@
 # MediNexus 💊
 
 LIVE WEBSITE:- 
-Available at your primary URL   https://medinexus-v8qz.onrender.com
+Available at your primary URL   https://medinexus-v8qz.onrender.com/ 
 ### AI-Powered Medicine Supply Chain Intelligence Platform
 
 <p align="center">
@@ -350,5 +350,5 @@ It uses database records and demo/simulated data to demonstrate its workflows. I
 **MediNexus – AI-Powered Medicine Supply Chain Intelligence Platform**
 
 Built to demonstrate how intelligent analytics, forecasting, and coordinated inventory management can help create a more efficient healthcare supply ecosystem.
-
+Github :- https://shagunbhardwaj12-hub.github.io/MediNexus-/
 **Smarter Medicine Distribution. Less Waste. Better Healthcare.**
