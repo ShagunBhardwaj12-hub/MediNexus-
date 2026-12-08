@@ -5,8 +5,9 @@
 
 ## 🔗 Links
 
-- **Live Website (Render):** https://medinexus-v8qz.onrender.com/
-- **GitHub Pages:** https://shagunbhardwaj12-hub.github.io/MediNexus-/
+- **Live Website (Render):** 
+https://medinexus-v8qz.onrender.com/
+
 - **GitHub Repository:** https://github.com/shagunbhardwaj12-hub/MediNexus-
 
 ---
