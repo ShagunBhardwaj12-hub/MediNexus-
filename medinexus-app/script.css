@@ -253,3 +253,54 @@ section,footer,.hero,.mq,main{overflow-x:clip}
   .kpi b{font-size:1.5rem}
   .card h3{font-size:1rem}
 }
+
+
+
+
+@media (max-width:768px){
+  #app.on{
+    display:block;
+    width:100%;
+    min-width:0;
+  }
+
+  #app.on > aside{
+    display:block;
+    position:sticky;
+    top:0;
+    width:100%;
+    height:auto;
+    max-height:none;
+    padding:8px 10px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    white-space:nowrap;
+    border-right:0;
+    border-bottom:1px solid var(--line);
+    scrollbar-width:none;
+  }
+
+  #app.on > aside::-webkit-scrollbar{display:none}
+
+  #app.on > aside h4{display:none}
+
+  #app.on > aside a{
+    display:inline-flex;
+    width:auto;
+    flex:0 0 auto;
+    padding:7px 12px;
+    margin-right:4px;
+    white-space:nowrap;
+  }
+
+  #app.on > main{
+    width:100%;
+    min-width:0;
+    padding:14px 12px 96px;
+  }
+
+  .top h2{font-size:1.2rem}
+  .kpi b{font-size:1.5rem}
+  .card h3{font-size:1rem}
+}
+
