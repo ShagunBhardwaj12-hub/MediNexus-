@@ -11,9 +11,11 @@ import db
 import engine
 
 try:
-    from anthropic import Anthropic
+    from google import genai
+    from google.genai import types
 except ImportError:
-    Anthropic = None
+    genai = None
+    types = None
 
 log = logging.getLogger("medinexus")
 
@@ -77,7 +79,7 @@ def css():
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "ai": bool(Anthropic and os.getenv("ANTHROPIC_API_KEY"))}
+    return {"ok": True, "ai": bool(genai and os.getenv("GEMINI_API_KEY"))}
 
 
 @app.get("/api/inventory")
@@ -289,7 +291,7 @@ def context(city):
             "risk": row.get("risk", "Unknown")
         })
 
-        transfers_data = engine.proposals(city)
+    transfers_data = engine.proposals(city)
 
     return {
         "city": city,
@@ -453,47 +455,39 @@ def rules_answer(question, data):
 
 @app.post("/api/chat")
 def chat(b: ChatIn):
-    rows = rows_or_404(b.city)
+    rows_or_404(b.city)
     data = context(b.city)
     intent = detect_intent(b.question)
 
-    key = os.getenv("ANTHROPIC_API_KEY")
-    if Anthropic and key:
+    key = os.getenv("GEMINI_API_KEY")
+    if genai and key:
         try:
-            client = Anthropic(api_key=key)
-            response = client.messages.create(
-                model=os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5"),
-                max_tokens=500,
-                system=SYSTEM,
-                messages=[{
-                    "role": "user",
-                    "content": (
-                        f"DETECTED INTENT: {intent}\n"
-                        f"QUESTION: {b.question}\n"
-                        f"LIVE MEDINEXUS DATA:\n{json.dumps(data, default=str)}"
-                    )
-                }]
+            client = genai.Client(api_key=key)
+            response = client.models.generate_content(
+                model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+                contents=(
+                    f"DETECTED INTENT: {intent}\n"
+                    f"QUESTION: {b.question}\n"
+                    f"LIVE MEDINEXUS DATA:\n{json.dumps(data, default=str)}"
+                ),
+                config=types.GenerateContentConfig(
+                    system_instruction=SYSTEM,
+                    max_output_tokens=1500,
+                ),
             )
-
-            answer = "".join(
-                block.text
-                for block in response.content
-                if getattr(block, "type", None) == "text"
-            ).strip()
-
+            answer = (response.text or "").strip()
             if answer:
                 return {
                     "answer": answer,
-                    "source": "claude",
+                    "source": "gemini",
                     "intent": intent
                 }
 
         except Exception:
-            log.exception("Claude call failed; using the local rules engine")
+            log.exception("Gemini call failed; using the local rules engine")
 
     return {
         "answer": rules_answer(b.question, data),
         "source": "rules",
         "intent": intent
     }
-
