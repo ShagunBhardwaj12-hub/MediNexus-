@@ -271,8 +271,8 @@ MediNexus is a demonstration and development project. It uses demo and simulated
 ## 👩‍💻 Author
 
 **Shagun Bhardwaj**
-GitHub: [shagunbhardwaj12-hub](https://github.com/shagunbhardwaj12-hub)
-https://shagunbhardwaj12-hub.github.io/MediNexus-/ 
+GitHub: [shagunbhardwaj12-hub](https://github.com/shagunbhardwaj12-hub) 
 ---
 
 *MediNexus: Smarter Medicine Distribution. Less Waste. Better Healthcare.*
+Thankyou!! 
