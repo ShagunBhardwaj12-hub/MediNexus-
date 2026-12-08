@@ -6,20 +6,20 @@
 ## 🔗 Links
 
 - **Live Website (Render):** https://medinexus-v8qz.onrender.com
-
 - **API Docs (live):** https://medinexus-v8qz.onrender.com/docs
 - **GitHub Repository:** https://github.com/shagunbhardwaj12-hub/MediNexus-
 
 
-MediNexus is an intelligent healthcare supply chain platform that improves medicine availability, prevents stockouts, reduces expiry-related wastage, and optimizes medicine distribution across healthcare facilities. A human always approves transfers before stock moves.
+
+## 🎯 Problem Statement
+
+**Last-Mile Healthcare Crisis (PromptWars).** Healthcare facilities often face two problems at once: medicine shortages at one location and excess stock at another. Poor visibility, weak demand planning, and slow redistribution lead to stockouts, unnecessary procurement, and expired medicines.
+
+MediNexus is an intelligent healthcare supply chain platform that improves medicine availability, prevents stockouts, reduces expiry-related wastage, and optimizes medicine distribution across healthcare facilities. **A human always approves transfers before stock moves.**
 
 It combines inventory management, demand forecasting, expiry risk analysis, smart redistribution, procurement recommendations, analytics, and an AI assistant (NexusAI, powered by Google Gemini) in one platform.
 
-## 🚀 Project Overview
-
-Healthcare facilities often face two problems at once: shortages at one location and excess stock at another. Poor visibility, weak demand planning, and slow redistribution lead to unnecessary procurement and expired medicines.
-
-MediNexus answers these questions:
+## 🚀 What MediNexus Answers
 
 - Which medicines are running low?
 - Which medicines are at risk of expiring?
@@ -28,18 +28,20 @@ MediNexus answers these questions:
 - What medicines may be needed in the future?
 - What actions reduce supply-chain risk and wastage?
 
-- <img width="1344" height="595" alt="WhatsApp Image 2026-12-08 at 00 14 52" src="https://github.com/user-attachments/assets/0b787592-11fe-4882-bc24-c307437a0257" />
+## 🖼️ Screenshots
 
+<img width="1344" height="590" alt="WhatsApp Image 2026-12-08 at 00 14 52" src="https://github.com/user-attachments/assets/0b787592-11fe-4882-bc24-c307437a0257" />
+***
 <img width="1108" height="581" alt="WhatsApp Image 2026-12-08 at 00 17 45" src="https://github.com/user-attachments/assets/ce3db4bd-d468-4dc8-a066-2fd3a733e856" />
-
-<img width="1348" height="591" alt="WhatsApp Image 2026-12-08 at 00 50 22" src="https://github.com/user-attachments/assets/f7314f99-c662-4af5-be4d-965d6f8794c3" />
-
-<img width="1345" height="595" alt="WhatsApp Image 2026-12-08 at 00 46 36" src="https://github.com/user-attachments/assets/c29b440d-2192-41fb-b2f1-0d0f83f649c4" />
-
-<img width="1343" height="597" alt="WhatsApp Image 2026-12-08 at 00 47 36" src="https://github.com/user-attachments/assets/573fa5f1-7d3d-4b30-a1c1-0c2ef184946f" />
-
-<img width="1340" height="591" alt="WhatsApp Image 2026-12-08 at 00 53 30" src="https://github.com/user-attachments/assets/b064c192-4911-4422-a7af-6e9861a31fae" />
-
+***
+<img width="1348" height="581" alt="WhatsApp Image 2026-12-08 at 00 50 22" src="https://github.com/user-attachments/assets/f7314f99-c662-4af5-be4d-965d6f8794c3" />
+***
+<img width="1345" height="581" alt="WhatsApp Image 2026-12-08 at 00 46 36" src="https://github.com/user-attachments/assets/c29b440d-2192-41fb-b2f1-0d0f83f649c4" />
+***
+<img width="1343" height="581" alt="WhatsApp Image 2026-12-08 at 00 47 36" src="https://github.com/user-attachments/assets/573fa5f1-7d3d-4b30-a1c1-0c2ef184946f" />
+***
+<img width="1340" height="581" alt="WhatsApp Image 2026-12-08 at 00 53 30" src="https://github.com/user-attachments/assets/b064c192-4911-4422-a7af-6e9861a31fae" /> 
+***
 
 ## ✨ Key Features
 
@@ -107,15 +109,11 @@ MediNexus answers these questions:
 
 ## 🛠️ Technology Stack
 
-**Frontend:** HTML5, CSS3, JavaScript, responsive dashboard, SVG charts
-
-**Backend:** Python, FastAPI, Pydantic, REST API
-
-**Database:** SQLite (facilities, medicines, batches, transfers, users, audit log)
-
-**AI:** Google Gemini (`google-genai`) with a rules-engine fallback
-
-**Deployment:** Render
+- **Frontend:** HTML5, CSS3, JavaScript, responsive dashboard, SVG charts (light theme by default)
+- **Backend:** Python, FastAPI, Pydantic, REST API
+- **Database:** SQLite (facilities, medicines, batches, transfers, users, audit log)
+- **AI:** Google Gemini (`google-genai`) with a rules-engine fallback
+- **Deployment:** Render
 
 ## 📁 Project Structure
 
@@ -137,43 +135,49 @@ MediNexus-/
 
 ## ⚙️ Installation and Setup
 
-### Prerequisites
-- Python 3.10 or later
-- pip
-- A modern web browser
+**Prerequisites:** Python 3.10 or later, pip, and a modern web browser.
 
 ### Step 1: Clone the repository
+
 ```bash
 git clone https://github.com/shagunbhardwaj12-hub/MediNexus-.git
 cd MediNexus-/medinexus-app/backend
 ```
 
 ### Step 2: Create a virtual environment
+
 Windows:
+
 ```bash
 python -m venv venv
 venv\Scripts\activate
 ```
+
 Linux / macOS:
+
 ```bash
 python3 -m venv venv
 source venv/bin/activate
 ```
 
 ### Step 3: Install dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
 ### Step 4: Set environment variables (optional, for AI answers)
 
-Get a free key from [Google AI Studio](https://aistudio.google.com) and set it:
+Get a free key from Google AI Studio and set it.
 
 Windows (PowerShell):
-```bash
+
+```powershell
 $env:GEMINI_API_KEY="your_api_key_here"
 ```
+
 Linux / macOS:
+
 ```bash
 export GEMINI_API_KEY="your_api_key_here"
 ```
@@ -181,17 +185,30 @@ export GEMINI_API_KEY="your_api_key_here"
 | Variable | Required | Purpose |
 |---|---|---|
 | `GEMINI_API_KEY` | Optional | Enables Gemini answers in NexusAI |
-| `GEMINI_MODEL` | Optional | Gemini model name (default `gemini-2.5-flash`; the live site uses `gemini-3.5-flash-lite`) |
+| `GEMINI_MODEL` | Optional | Gemini model name (the default is set in `main.py`) |
 
 Without a key, NexusAI still works using the built-in rules engine.
 
 ### Step 5: Start the server
+
 ```bash
 uvicorn main:app --reload
 ```
 
-### Step 6: Open MediNexus 
+### Step 6: Open MediNexus and Start testing 
 
+After starting the server, open the URL shown in the terminal
+(usually http://127.0.0.1:8000).
+
+
+## 🧪 Running Tests
+
+From the `backend` folder:
+
+```bash
+pip install pytest
+pytest test_api.py
+```
 
 ## ☁️ Deploying on Render
 
@@ -284,8 +301,6 @@ MediNexus is a demonstration and development project. It uses demo and simulated
 ## 👩‍💻 Author
 
 **Shagun Bhardwaj**
-GitHub: [shagunbhardwaj12-hub](https://github.com/shagunbhardwaj12-hub) 
----
+GitHub: [shagunbhardwaj12-hub](https://github.com/shagunbhardwaj12-hub)
 
-*MediNexus: Smarter Medicine Distribution. Less Waste. Better Healthcare.*
-Thankyou!! 
+*MediNexus: Smarter Medicine Distribution. Less Waste. Better Healthcare.* 
