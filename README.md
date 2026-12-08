@@ -5,7 +5,7 @@
 
 ## 🔗 Links
 
-- **Live Website (Render):**https://medinexus-v8qz.onrender.com
+- **Live Website (Render):** https://medinexus-v8qz.onrender.com
 
 - **API Docs (live):** https://medinexus-v8qz.onrender.com/docs
 - **GitHub Repository:** https://github.com/shagunbhardwaj12-hub/MediNexus-
@@ -27,6 +27,19 @@ MediNexus answers these questions:
 - Where should medicines be redistributed?
 - What medicines may be needed in the future?
 - What actions reduce supply-chain risk and wastage?
+
+- <img width="1344" height="595" alt="WhatsApp Image 2026-12-08 at 00 14 52" src="https://github.com/user-attachments/assets/0b787592-11fe-4882-bc24-c307437a0257" />
+
+<img width="1108" height="581" alt="WhatsApp Image 2026-12-08 at 00 17 45" src="https://github.com/user-attachments/assets/ce3db4bd-d468-4dc8-a066-2fd3a733e856" />
+
+<img width="1348" height="591" alt="WhatsApp Image 2026-12-08 at 00 50 22" src="https://github.com/user-attachments/assets/f7314f99-c662-4af5-be4d-965d6f8794c3" />
+
+<img width="1345" height="595" alt="WhatsApp Image 2026-12-08 at 00 46 36" src="https://github.com/user-attachments/assets/c29b440d-2192-41fb-b2f1-0d0f83f649c4" />
+
+<img width="1343" height="597" alt="WhatsApp Image 2026-12-08 at 00 47 36" src="https://github.com/user-attachments/assets/573fa5f1-7d3d-4b30-a1c1-0c2ef184946f" />
+
+<img width="1340" height="591" alt="WhatsApp Image 2026-12-08 at 00 53 30" src="https://github.com/user-attachments/assets/b064c192-4911-4422-a7af-6e9861a31fae" />
+
 
 ## ✨ Key Features
 
