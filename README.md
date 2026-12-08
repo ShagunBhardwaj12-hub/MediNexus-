@@ -1,7 +1,10 @@
 # MediNexus 💊
 
 LIVE WEBSITE:- 
-Available at your primary URL  https://shagunbhardwaj12-hub.github.io/MediNexus-/
+Of render deployed link
+ https://medinexus-v8qz.onrender.com/
+
+Available at your primary URL of GitHub  https://shagunbhardwaj12-hub.github.io/MediNexus-/
 ### AI-Powered Medicine Supply Chain Intelligence Platform
 
 <p align="center">
