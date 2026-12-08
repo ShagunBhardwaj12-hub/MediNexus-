@@ -6,7 +6,7 @@
 ## 🔗 Links
 
 - **Live Website (Render):**
-https://share.google/DFryBsqNMcqOGxRdW
+https://medinexus-v8qz.onrender.com/ 
 
 - **API Docs (live):** https://medinexus-v8qz.onrender.com/docs
 - **GitHub Repository:** https://github.com/shagunbhardwaj12-hub/MediNexus-
@@ -273,7 +273,7 @@ MediNexus is a demonstration and development project. It uses demo and simulated
 
 **Shagun Bhardwaj**
 GitHub: [shagunbhardwaj12-hub](https://github.com/shagunbhardwaj12-hub)
-
+https://shagunbhardwaj12-hub.github.io/MediNexus-/ 
 ---
 
 *MediNexus: Smarter Medicine Distribution. Less Waste. Better Healthcare.*
