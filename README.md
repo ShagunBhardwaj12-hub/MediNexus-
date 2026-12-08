@@ -105,6 +105,8 @@ The platform helps healthcare facilities understand:
 
 > Add 2–3 screenshots of your dashboard here (upload them in a `screenshots/` folder).
 
+
+
 ```
 ![Dashboard](screenshots/dashboard.png)
 ![Redistribution](screenshots/redistribution.png)
