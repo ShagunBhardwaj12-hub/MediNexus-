@@ -22,7 +22,7 @@ log = logging.getLogger("medinexus")
 db.init()
 app = FastAPI(title="MediNexus API")
 
-No CORS middleware: the frontend is served from this same server, so cross-origin access is not needed.
+#No CORS middleware: the frontend is served from this same server, so cross-origin access is not needed.
 
 INDEX = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -30,7 +30,7 @@ INDEX = os.path.join(
 )
 
 
----------- Request models (size limits stop oversized / abusive input) ----------
+#---------- Request models (size limits stop oversized / abusive input) ----------
 
 class StockIn(BaseModel):
 city: str = Field(max_length=40)
@@ -174,9 +174,9 @@ c.execute("INSERT OR IGNORE INTO users(name,email,role,created_at) VALUES(?,?,?,
 db.audit(c, b.name, "LOGIN", "")  # do not expose the email in the public audit log
 return {"ok": True}
 
-Patient endpoints (GET/PUT /api/patients) were removed on purpose:
+#Patient endpoints (GET/PUT /api/patients) were removed on purpose:
 
-patient records stay in the browser only, so no personal data is stored on the public server.
+#patient records stay in the browser only, so no personal data is stored on the public server.
 
 @app.post("/api/reset")
 def reset(city: str = "Gurugram"):
@@ -185,7 +185,7 @@ db.seed_city(c, city)
 db.audit(c, "system", "RESET", city)
 return {"ok": True}
 
----------- AI assistant: intent-aware answers from live MediNexus data ----------
+#---------- AI assistant: intent-aware answers from live MediNexus data ----------
 
 SYSTEM = (
 "You are NexusAI, the assistant of MediNexus, a medicine supply intelligence platform. "
@@ -436,9 +436,9 @@ return "Medicine Shortage Risk Analysis:\n" + "\n".join(
 
 @app.post("/api/chat")
 def chat(b: ChatIn):
-rows_or_404(b.city)
-data = context(b.city)
-intent = detect_intent(b.question)
+    rows_or_404(b.city)
+    data = context(b.city)
+    intent = detect_intent(b.question)
 
 key = os.getenv("GEMINI_API_KEY")  
 if genai and key:  
