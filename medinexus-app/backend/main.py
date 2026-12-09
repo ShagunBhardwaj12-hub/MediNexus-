@@ -11,11 +11,11 @@ import db
 import engine
 
 try:
-from google import genai
-from google.genai import types
+    from google import genai
+    from google.genai import types
 except ImportError:
-genai = None
-types = None
+    genai = None
+    types = None
 
 log = logging.getLogger("medinexus")
 
@@ -24,7 +24,11 @@ app = FastAPI(title="MediNexus API")
 
 No CORS middleware: the frontend is served from this same server, so cross-origin access is not needed.
 
-INDEX = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(file))), "index.html")
+INDEX = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "index.html"
+)
+
 
 ---------- Request models (size limits stop oversized / abusive input) ----------
 
