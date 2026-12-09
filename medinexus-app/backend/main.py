@@ -1,4 +1,9 @@
 """MediNexus API (FastAPI). Run: uvicorn main:app --reload"""
+
+import time, hmac
+from fastapi import Request, Header
+from fastapi.middleware.gzip import GZipMiddleware
+
 import json
 import logging
 import os
@@ -21,6 +26,41 @@ log = logging.getLogger("medinexus")
 
 db.init()
 app = FastAPI(title="MediNexus API")
+
+app.add_middleware(GZipMiddleware, minimum_size=500)
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    resp = await call_next(request)
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    resp.headers["X-Frame-Options"] = "DENY"
+    resp.headers["Referrer-Policy"] = "no-referrer"
+    resp.headers["Permissions-Policy"] = "geolocation=(), camera=(), microphone=()"
+    return resp
+
+# Efficiency: cache build_rows for 5s (engine functions use it too)
+_orig_build = engine.build_rows
+_cache = {}
+def _cached_build(city):
+    hit = _cache.get(city)
+    if hit and time.time() - hit[0] < 5:
+        return hit[1]
+    rows = _orig_build(city)
+    _cache[city] = (time.time(), rows)
+    return rows
+engine.build_rows = _cached_build
+
+# Security: simple rate limit (protects Gemini quota)
+_hits = {}
+def rate_limit(request: Request, limit=20, window=60):
+    ip = request.client.host if request.client else "x"
+    now = time.time()
+    q = [t for t in _hits.get(ip, []) if now - t < window]
+    if len(q) >= limit:
+        raise HTTPException(429, "Too many requests")
+    q.append(now)
+    _hits[ip] = q
+
 # No CORS middleware: the frontend is served from this same server, so cross-origin access is not needed.
 
 INDEX = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "index.html")
