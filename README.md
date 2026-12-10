@@ -6,7 +6,7 @@
 ## 🔗 Links
 
 - **Live Website (Render):** https://medinexus-project.onrender.com/
-- **API Docs (live):** https://medinexus-v8qz.onrender.com/docs
+- **API Docs (live):** https://medinexus-project.onrender.com/docs
 - **GitHub Repository:** https://github.com/shagunbhardwaj12-hub/MediNexus-
 
 
