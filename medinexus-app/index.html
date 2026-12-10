@@ -278,8 +278,74 @@ sync=async function(){await _sy();if(!ONLINE){FCST=null;PROP=null;return}try{con
 
 badge();
 sync();
+</script>
 
 
+<script>
+(function(){
+  var $$=function(s){return document.querySelectorAll(s)};
+  function lab(e,t){if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',t)}
+  function fix(){
+    // Clickable links and cards: keyboard (Tab + Enter) support
+    $$('a[onclick]:not([href]),.card.c,.chips span').forEach(function(e){
+      e.setAttribute('role','button');
+      if(!e.hasAttribute('tabindex'))e.tabIndex=0;
+      if(!e._kb){e._kb=1;e.addEventListener('keydown',function(k){
+        if(k.key==='Enter'||k.key===' '){k.preventDefault();e.click()}})}
+    });
+    // Star rating buttons
+    $$('#st button').forEach(function(b,i){lab(b,'Rate '+(i+1)+' out of 5')});
+    // Labels linked to their inputs (patient form, simulation)
+    $$('label.l').forEach(function(l){
+      var n=l.nextElementSibling;
+      if(n&&n.id&&/INPUT|SELECT|TEXTAREA/.test(n.tagName))l.htmlFor=n.id;
+    });
+    // Editable stock cells in the inventory table
+    $$('input.ed').forEach(function(i){
+      var td=i.closest('td'),tr=i.closest('tr'),t=i.closest('table');
+      if(td&&tr&&t)lab(i,'Stock of '+tr.cells[0].textContent+' at '+t.rows[0].cells[td.cellIndex].textContent);
+    });
+    // Any other input or select without a name
+    $$('input,select,textarea').forEach(function(e){
+      if(e.type==='checkbox'||e.type==='hidden')return;
+      if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby'))return;
+      if(e.id&&document.querySelector('label[for="'+e.id+'"]'))return;
+      lab(e,e.placeholder||(e.tagName==='SELECT'?'Choose an option':'Input'));
+    });
+    // Charts: describe them; decorative icons: hide
+    $$('svg.ch').forEach(function(s){
+      var h=s.closest('.card');h=h&&h.querySelector('h3');
+      s.setAttribute('role','img');lab(s,'Chart: '+(h?h.textContent:'data'));
+    });
+    $$('svg:not(.ch)').forEach(function(s){s.setAttribute('aria-hidden','true')});
+    // Current page in sidebar
+    $$('#nav a').forEach(function(a){
+      if(a.classList.contains('on'))a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  function once(s,o){var e=document.querySelector(s);if(e)for(var k in o)e.setAttribute(k,o[k])}
+  once('#av',{'aria-label':'Account menu'});
+  once('#nav',{'role':'navigation','aria-label':'Command Center menu'});
+  once('header nav',{'aria-label':'Main'});
+  once('#msgs',{'role':'log','aria-live':'polite'});
+  once('#chat',{'role':'dialog','aria-label':'NexusAI chat'});
+  once('#modal',{'role':'dialog','aria-modal':'true','aria-label':'Sign in'});
+  once('#splash',{'aria-hidden':'true'});
+  once('#er',{'role':'alert'});
+  once('#fo',{'role':'status'});
+  once('#pe2',{'role':'alert'});
+  // Escape key closes chat and sign-in popup
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      var m=document.getElementById('modal'),c=document.getElementById('chat');
+      if(m)m.classList.remove('open');if(c)c.classList.remove('open');
+    }
+  });
+  var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(fix,60)})
+    .observe(document.body,{childList:true,subtree:true});
+  fix();
+})();
 </script>
 
 </body>
