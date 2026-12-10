@@ -28,6 +28,26 @@ It combines inventory management, demand forecasting, expiry risk analysis, smar
 - What medicines may be needed in the future?
 - What actions reduce supply-chain risk and wastage?
 
+## 🧭 Chosen Vertical
+Healthcare supply chain: **The Last-Mile Healthcare Crisis**. The platform acts as a smart assistant for pharmacists and hospital supply managers who must prevent medicine stockouts across facilities.
+
+## 🧠 Approach and Logic
+1. Read stock, daily consumption, supplier lead time and expiry for every facility.
+2. Forecast demand and compare stock cover with lead time to rate risk (Healthy, High, Critical).
+3. Find surplus at one facility and shortage at another, then propose a transfer after safety checks.
+4. If no safe donor exists, recommend a purchase order (lead time plus 30 days of use).
+5. A human approves every transfer. The server re-validates it before stock moves.
+
+## ⚙️ How the Solution Works
+Frontend (HTML, CSS, JavaScript) calls the FastAPI backend. The backend reads SQLite data, runs the forecasting and redistribution logic in `engine.py`, and NexusAI (Gemini) answers questions from live data. If the backend or AI is unavailable, the app falls back to offline demo mode and a rules engine.
+
+## 📌 Assumptions
+- All data is simulated demo data, not real hospital records.
+- Daily consumption is estimated from the last 30 days of history.
+- Supplier lead times are fixed per medicine.
+- Transfers happen only between facilities in the same city.
+- The platform supports decisions and is not a medical system.
+
 
 ## 🧪 Challenge Example (A / B / C)
 
