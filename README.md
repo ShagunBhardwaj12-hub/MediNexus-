@@ -29,29 +29,20 @@ It combines inventory management, demand forecasting, expiry risk analysis, smar
 - What actions reduce supply-chain risk and wastage?
 
 
-Challenge Example (A / B / C)
+## 🧪 Challenge Example (A / B / C)
 
-Medicine
-Facility A
-Facility B
-Facility C
-Medicine X
-5 units
-100 units
-20 units
-Medicine Y
-80 units
-10 units
-15 units
-Medicine Z
-20 units
-15 units
-120 units
-• Facility A may run out of Medicine X in about 4 days.
-• Facility B has more Medicine X than it needs, and some of it may expire unused.
-• MediNexus proposes a transfer from B to A, checks safety rules, and waits for human approval.
+| Medicine | Facility A | Facility B | Facility C |
+|---|---|---|---|
+| Medicine X | **5 units** | 100 units | 20 units |
+| Medicine Y | 80 units | 10 units | 15 units |
+| Medicine Z | 20 units | 15 units | 120 units |
 
-This example runs live from the Challenge Demo option on the website.
+- Facility A may run out of Medicine X in about 4 days.
+- Facility B has more Medicine X than it needs, and some of it may expire unused.
+- **MediNexus proposes a transfer from B to A**, checks safety rules, and waits for human approval.
+
+This example runs live from the **Challenge Demo** option on the website.
+
 
 ## 🖼️ Screenshots
 
