@@ -308,3 +308,16 @@ section,footer,.hero,.mq,main{overflow-x:clip}
 :root[data-theme="light"] #splash h1 span{color:#3f8a82}
 :root[data-theme="light"] .bar{background:#d8d5c8}
 :root[data-theme="light"] .bar i{background:#c9a24b}  
+
+
+
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,
+textarea:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid #14a38b;
+  outline-offset:2px;
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
