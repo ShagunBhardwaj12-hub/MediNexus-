@@ -73,6 +73,15 @@ This example runs live from the **Challenge Demo** option on the website.
 ### 9. Smart Redistribution (human approval with safety checks)
 <img width="1340" height="581" alt="Smart Redistribution" src="https://github.com/user-attachments/assets/b064c192-4911-4422-a7af-6e9861a31fae" />
 
+## 🤖 Where AI Is Used
+
+| Feature | How it works |
+|---|---|
+| NexusAI assistant | Google Gemini answers using live MediNexus data |
+| Fallback | A built-in rules engine answers if Gemini is unavailable |
+| Forecast, risk, expiry, transfers | Rules-based logic in `engine.py`, explained in AI Decision Intelligence |
+| Human approval | AI only recommends. Staff approve every transfer |
+
 
 ## ✨ Key Features
 
