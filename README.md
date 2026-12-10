@@ -7,8 +7,7 @@
 
 - **Live Website (Render):** https://medinexus-project.onrender.com/
 - **API Docs (live):** https://medinexus-project.onrender.com/docs
-- **GitHub Repository:** https://github.com/shagunbhardwaj12-hub/MediNexus-
-
+- **GitHub Repository:** https://github.com/ShagunBhardwaj12-hub/MediNexus-AI
 
 
 ## 🎯 Problem Statement
